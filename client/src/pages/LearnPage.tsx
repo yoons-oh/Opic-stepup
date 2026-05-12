@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
 import { LevelBadge } from '../components/LevelBadge';
 import { DifficultyStars } from '../components/DifficultyStars';
-import { questions } from '../data/questions';
+import { getFilteredQuestions } from '../data/questions';
 import type { QuestionType, SurveyData } from '../types';
 
 const typeLabels: Record<QuestionType, string> = {
@@ -30,41 +30,79 @@ const tabs: { key: string; label: string }[] = [
   { key: 'advanced', label: '심화' },
 ];
 
+const topicLabels: Record<string, string> = {
+  daily: '일상생활', travel: '여행', work: '직장/업무', hobbies: '취미/여가',
+  technology: '기술', health: '건강', education: '교육', economy: '경제',
+  culture: '문화/예술', environment: '환경',
+};
+
+const subTopicLabels: Record<string, string> = {
+  home: '집/거주', morning: '아침 루틴', cafe: '카페', cooking: '요리', shopping: '쇼핑', weekend: '주말',
+  domestic: '국내여행', overseas: '해외여행', hotel: '호텔', food: '현지음식', solo: '혼자여행', transport: '교통',
+  career: '직장생활', meeting: '회의', remote: '재택근무', project: '프로젝트', team: '팀워크', stress: '직장스트레스',
+  sports: '스포츠', reading: '독서', movie: '영화', music: '음악', art: '미술', game: '게임',
+  smartphone: '스마트폰', sns: 'SNS', ai: 'AI기술', youtube: '유튜브', future: '미래기술',
+};
+
 export const LearnPage: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState('all');
   const [search, setSearch] = useState('');
+
+  const topicParam = searchParams.get('topic') || undefined;
+  const subParam = searchParams.get('sub') || undefined;
+  const levelParam = searchParams.get('level') || undefined;
 
   const surveyData: SurveyData | null = (() => {
     try { return JSON.parse(localStorage.getItem('surveyData') || 'null'); } catch { return null; }
   })();
 
   const filtered = useMemo(() => {
-    return questions.filter(q => {
-      if (activeTab !== 'all' && q.type !== activeTab) return false;
+    return getFilteredQuestions({
+      topic: topicParam,
+      subTopic: subParam,
+      level: levelParam,
+      type: activeTab !== 'all' ? activeTab : undefined,
+    }).filter(q => {
       if (search && !q.question.toLowerCase().includes(search.toLowerCase()) &&
           !q.questionKo.includes(search)) return false;
       return true;
     });
-  }, [activeTab, search]);
+  }, [activeTab, search, topicParam, subParam, levelParam]);
+
+  const allForTopic = useMemo(() => {
+    return getFilteredQuestions({ topic: topicParam, subTopic: subParam });
+  }, [topicParam, subParam]);
 
   const recommended = useMemo(() => {
-    if (!surveyData) return questions.slice(0, 5);
-    return questions.filter(q =>
+    if (!surveyData) return allForTopic.slice(0, 5);
+    return allForTopic.filter(q =>
       q.level === surveyData.targetLevel && q.difficulty === surveyData.difficulty
     ).slice(0, 5);
-  }, [surveyData]);
+  }, [surveyData, allForTopic]);
 
   return (
     <div className="min-h-screen pb-20" style={{ background: 'var(--color-surface)' }}>
       {/* 헤더 */}
       <div className="bg-white border-b border-gray-100 px-5 pt-10 pb-3">
         <div className="max-w-lg mx-auto">
-          <h1 className="font-bold text-gray-800 text-lg mb-3">📖 학습</h1>
+          <div className="flex items-center gap-2 mb-2">
+            <button onClick={() => navigate(-1)} className="text-gray-400 text-xl font-bold">‹</button>
+            <h1 className="font-bold text-gray-800 text-lg">
+              {subParam
+                ? `${topicLabels[topicParam!] ?? topicParam} › ${subTopicLabels[subParam] ?? subParam}`
+                : topicParam
+                ? topicLabels[topicParam] ?? '📖 학습'
+                : '📖 학습'}
+            </h1>
+          </div>
           {surveyData && (
             <div className="flex items-center gap-2 mb-3">
-              <LevelBadge level={surveyData.targetLevel} size="sm" />
-              <span className="text-xs text-gray-400">목표 · 난이도 {surveyData.difficulty}</span>
+              <LevelBadge level={levelParam as any ?? surveyData.targetLevel} size="sm" />
+              <span className="text-xs text-gray-400">
+                목표 · 문제 {filtered.length}개
+              </span>
               <button
                 onClick={() => navigate('/onboarding')}
                 className="ml-auto text-xs px-3 py-1 rounded-full border border-gray-200 text-gray-500"
@@ -105,7 +143,7 @@ export const LearnPage: React.FC = () => {
 
       <div className="max-w-lg mx-auto px-5 py-4 space-y-4">
         {/* 맞춤 추천 (검색/필터 없을 때) */}
-        {activeTab === 'all' && !search && surveyData && recommended.length > 0 && (
+        {activeTab === 'all' && !search && !subParam && surveyData && recommended.length > 0 && (
           <div>
             <h2 className="font-bold text-gray-800 mb-2">⭐ 나의 맞춤 문제</h2>
             <div className="space-y-2">

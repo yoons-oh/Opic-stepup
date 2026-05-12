@@ -4,6 +4,7 @@ export const questions: Question[] = [
   // === DAILY / 일상생활 ===
   {
     id: 'daily-01', topic: 'daily', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['home', 'morning'],
     question: 'Describe your typical morning routine.',
     questionKo: '아침 루틴을 설명해보세요.',
     sampleAnswer: 'I usually wake up at 7 o\'clock. First, I wash my face and brush my teeth. Then I eat breakfast, usually toast and coffee. After that, I check my phone for messages. I leave home around 8:30 to go to work.',
@@ -13,15 +14,17 @@ export const questions: Question[] = [
   },
   {
     id: 'daily-02', topic: 'daily', level: 'IM2', difficulty: 2, type: 'experience',
+    subTopics: ['shopping'],
     question: 'Tell me about your most memorable shopping experience.',
     questionKo: '가장 기억에 남는 쇼핑 경험을 말해보세요.',
-    sampleAnswer: 'I remember when I went shopping for my first apartment. I spent the whole day at a furniture store with my friend. We tried out every sofa in the store and finally found the perfect one. It was exhausting but really fun because it felt like I was truly starting my own life.',
+    sampleAnswer: 'I remember when I went shopping for my first apartment. I spent the whole day at a furniture store with my friend. We tried out every sofa in the store and finally found the perfect one. It was exhausting but really fun.',
     keywords: ['shopping', 'memorable', 'experience', 'furniture'],
     hints: ['언제, 어디서, 누구와', '감정 표현 포함'],
     expectedDuration: 75,
   },
   {
     id: 'daily-03', topic: 'daily', level: 'IM3', difficulty: 3, type: 'compare',
+    subTopics: ['home', 'morning', 'weekend'],
     question: 'How has your daily routine changed over the past few years?',
     questionKo: '지난 몇 년간 일상이 어떻게 바뀌었나요?',
     sampleAnswer: 'My daily routine has changed quite a bit. Before, I used to commute to the office every day, which took about an hour each way. But since working from home, I have more time in the morning, so I started exercising regularly. I also cook more now instead of eating out.',
@@ -31,17 +34,49 @@ export const questions: Question[] = [
   },
   {
     id: 'daily-04', topic: 'daily', level: 'IH', difficulty: 4, type: 'advanced',
+    subTopics: ['home', 'weekend'],
     question: 'What do you think is the most challenging aspect of maintaining a healthy work-life balance?',
     questionKo: '일과 삶의 균형 유지에서 가장 어려운 점은 무엇인가요?',
-    sampleAnswer: 'I think the most challenging aspect is setting clear boundaries between work and personal time, especially now that technology keeps us constantly connected. Many people feel obligated to respond to work messages even after hours. To address this, some companies have adopted "right to disconnect" policies, which I believe are quite valuable.',
+    sampleAnswer: 'I think the most challenging aspect is setting clear boundaries between work and personal time, especially now that technology keeps us constantly connected. Many people feel obligated to respond to work messages even after hours.',
     keywords: ['work-life balance', 'boundaries', 'technology', 'disconnect'],
     hints: ['구체적 예시 필수', '해결책도 언급'],
     expectedDuration: 90,
+  },
+  {
+    id: 'daily-05', topic: 'daily', level: 'IM1', difficulty: 2, type: 'describe',
+    subTopics: ['cooking', 'home'],
+    question: 'Do you enjoy cooking? Describe your experience in the kitchen.',
+    questionKo: '요리를 즐기나요? 주방에서의 경험을 설명해보세요.',
+    sampleAnswer: 'I really enjoy cooking at home. I usually cook dinner on weekdays and spend more time on elaborate meals on weekends. I started learning to cook about two years ago and now I can make several Korean and Western dishes. Cooking helps me relax after a long day.',
+    keywords: ['cooking', 'kitchen', 'meals', 'relaxing'],
+    hints: ['어떤 요리를 하는지', '언제 얼마나 자주'],
+    expectedDuration: 60,
+  },
+  {
+    id: 'daily-06', topic: 'daily', level: 'IM2', difficulty: 3, type: 'experience',
+    subTopics: ['cafe'],
+    question: 'How often do you go to cafes and what do you usually do there?',
+    questionKo: '카페에 얼마나 자주 가고 주로 무엇을 하나요?',
+    sampleAnswer: 'I go to cafes about three or four times a week. I often bring my laptop to work or study there because I find the ambient noise actually helps me focus. I usually order an Americano and sit by the window. I have my favorite cafe near my office where the staff already know my order.',
+    keywords: ['cafe', 'coffee', 'work', 'atmosphere'],
+    hints: ['빈도, 이유, 즐겨 하는 것'],
+    expectedDuration: 75,
+  },
+  {
+    id: 'daily-07', topic: 'daily', level: 'IM3', difficulty: 3, type: 'describe',
+    subTopics: ['weekend'],
+    question: 'Describe how you typically spend your weekends.',
+    questionKo: '주말을 보통 어떻게 보내는지 설명해보세요.',
+    sampleAnswer: 'My weekends are quite different from my weekdays. On Saturday mornings I usually sleep in and then have a big brunch at home. In the afternoon I might meet friends or explore a new neighborhood. Sundays are more relaxed—I do laundry, meal prep for the week, and catch up on reading or Netflix.',
+    keywords: ['weekend', 'relax', 'friends', 'routine'],
+    hints: ['토요일과 일요일을 구분해서', '구체적 활동 나열'],
+    expectedDuration: 75,
   },
 
   // === TRAVEL / 여행 ===
   {
     id: 'travel-01', topic: 'travel', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['domestic', 'overseas'],
     question: 'Tell me about a place you have visited.',
     questionKo: '방문했던 장소에 대해 이야기해보세요.',
     sampleAnswer: 'I visited Jeju Island last summer. It is a beautiful island in Korea. I went there with my family. We saw Hallasan Mountain and beautiful beaches. The food was also very delicious. I really enjoyed the trip.',
@@ -51,37 +86,61 @@ export const questions: Question[] = [
   },
   {
     id: 'travel-02', topic: 'travel', level: 'IM1', difficulty: 2, type: 'describe',
+    subTopics: ['domestic', 'overseas', 'solo'],
     question: 'Describe your favorite type of travel and why you enjoy it.',
     questionKo: '선호하는 여행 유형과 이유를 설명하세요.',
     sampleAnswer: 'My favorite type of travel is backpacking. I love it because it gives me the freedom to explore without a fixed schedule. I can stay longer in places I enjoy and move on quickly from places I don\'t. It\'s also much more affordable than package tours.',
     keywords: ['backpacking', 'freedom', 'explore', 'affordable'],
-    hints: ['이유를 2가지 이상 설명', 'because/since 활용'],
+    hints: ['이유를 2가지 이상 설명'],
     expectedDuration: 60,
   },
   {
     id: 'travel-03', topic: 'travel', level: 'IM3', difficulty: 3, type: 'compare',
+    subTopics: ['solo', 'overseas'],
     question: 'Compare traveling alone versus traveling with a group.',
     questionKo: '혼자 여행 vs 그룹 여행을 비교해보세요.',
-    sampleAnswer: 'Both types of travel have their merits. When traveling alone, you have complete freedom to set your own schedule and explore at your own pace. It\'s also a great way to build confidence. However, it can get lonely. Group travel is more fun and social, but requires compromise.',
-    keywords: ['alone', 'group', 'freedom', 'compare', 'compromise'],
+    sampleAnswer: 'Both types of travel have their merits. When traveling alone, you have complete freedom to set your own schedule and explore at your own pace. However, it can get lonely. Group travel is more fun and social, but requires compromise.',
+    keywords: ['alone', 'group', 'freedom', 'compare'],
     hints: ['on the other hand 사용', '각각 장단점 균형 있게'],
     expectedDuration: 75,
   },
   {
     id: 'travel-04', topic: 'travel', level: 'IH', difficulty: 5, type: 'advanced',
+    subTopics: ['overseas', 'domestic'],
     question: 'How has social media influenced the way people travel and experience destinations?',
     questionKo: '소셜 미디어가 여행 방식에 어떤 영향을 미쳤나요?',
-    sampleAnswer: 'Social media has profoundly transformed travel culture. Platforms like Instagram have made it easier to discover hidden gems. However, there\'s a trend of visiting places primarily for a good photo rather than genuine cultural immersion. This has led to overtourism at photogenic spots.',
+    sampleAnswer: 'Social media has profoundly transformed travel culture. Platforms like Instagram have made it easier to discover hidden gems. However, there\'s a trend of visiting places primarily for a good photo rather than genuine cultural immersion. This has led to overtourism.',
     keywords: ['social media', 'overtourism', 'authenticity', 'Instagram'],
     hints: ['긍정 + 부정 균형', '구체적 플랫폼 언급'],
     expectedDuration: 90,
   },
   {
-    id: 'travel-05', topic: 'travel', level: 'AL', difficulty: 6, type: 'advanced',
+    id: 'travel-05', topic: 'travel', level: 'IM2', difficulty: 2, type: 'describe',
+    subTopics: ['hotel', 'overseas'],
+    question: 'Describe your ideal accommodation when traveling.',
+    questionKo: '여행할 때 이상적인 숙소를 설명해보세요.',
+    sampleAnswer: 'When I travel, I prefer staying at small boutique hotels or guesthouses over large chain hotels. I like places with local character and friendly staff who can give genuine recommendations. For longer trips I sometimes use vacation rentals to cook my own meals and live like a local.',
+    keywords: ['accommodation', 'hotel', 'guesthouse', 'local'],
+    hints: ['어떤 숙소 타입을 선호하는지, 이유'],
+    expectedDuration: 60,
+  },
+  {
+    id: 'travel-06', topic: 'travel', level: 'IM3', difficulty: 3, type: 'experience',
+    subTopics: ['food', 'overseas', 'domestic'],
+    question: 'Tell me about a memorable food experience you had while traveling.',
+    questionKo: '여행 중 기억에 남는 음식 경험을 이야기해보세요.',
+    sampleAnswer: 'The most memorable food experience I had was in Vietnam. I had pho for breakfast at a tiny street stall in Hanoi. The soup was incredibly fresh and flavorful—nothing like the pho I had tried at restaurants back home. Sitting on a tiny plastic stool surrounded by locals made it even more special.',
+    keywords: ['food', 'travel', 'local cuisine', 'street food'],
+    hints: ['어디서, 무엇을, 왜 기억에 남는지'],
+    expectedDuration: 75,
+  },
+  {
+    id: 'travel-07', topic: 'travel', level: 'AL', difficulty: 6, type: 'advanced',
+    subTopics: ['overseas', 'domestic'],
     question: 'Analyze the economic and cultural impacts of mass tourism on local communities.',
     questionKo: '대중 관광이 지역 사회에 미치는 경제적, 문화적 영향을 분석하세요.',
     sampleAnswer: 'Mass tourism presents a complex paradox. Economically, it generates revenue and employment, yet rising real estate costs force locals out of their neighborhoods, as seen in Barcelona. Culturally, while tourism fosters exchange, commercialization risks turning authentic traditions into superficial performances.',
-    keywords: ['mass tourism', 'economic', 'cultural', 'Barcelona', 'commercialization'],
+    keywords: ['mass tourism', 'economic', 'cultural', 'Barcelona'],
     hints: ['도시 사례 인용', '문제-해결 구조'],
     expectedDuration: 90,
   },
@@ -89,6 +148,7 @@ export const questions: Question[] = [
   // === WORK / 직장 ===
   {
     id: 'work-01', topic: 'work', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['career'],
     question: 'Describe your job or the job you would like to have.',
     questionKo: '현재 직업 또는 원하는 직업을 설명하세요.',
     sampleAnswer: 'I work as a software developer at a tech company. My job is to write computer programs. I usually work from 9 to 6. I like my job because I can solve problems and create useful things.',
@@ -98,35 +158,69 @@ export const questions: Question[] = [
   },
   {
     id: 'work-02', topic: 'work', level: 'IM2', difficulty: 3, type: 'experience',
+    subTopics: ['project', 'stress', 'meeting'],
     question: 'Describe a challenging project you handled at work and how you resolved it.',
     questionKo: '어려웠던 업무 프로젝트와 해결 방법을 설명하세요.',
-    sampleAnswer: 'A few months ago, I was given a project with a very tight deadline. We had to launch a new feature in two weeks with many technical issues. I organized the team into smaller groups, each focusing on a specific problem. In the end, we launched on time. It taught me the importance of prioritization.',
+    sampleAnswer: 'A few months ago, I was given a project with a very tight deadline. We had to launch a new feature in two weeks with many technical issues. I organized the team into smaller groups, each focusing on a specific problem. In the end, we launched on time.',
     keywords: ['challenge', 'deadline', 'team', 'prioritization'],
-    hints: ['문제→과정→결과 순서', 'I learned that... 마무리'],
+    hints: ['문제→과정→결과 순서'],
     expectedDuration: 75,
   },
   {
     id: 'work-03', topic: 'work', level: 'IM3', difficulty: 4, type: 'compare',
+    subTopics: ['remote'],
     question: 'How has remote work changed workplace culture and team dynamics?',
     questionKo: '원격 근무가 직장 문화와 팀 역학에 어떤 변화를 가져왔나요?',
-    sampleAnswer: 'Remote work has fundamentally shifted how teams collaborate. While it granted employees greater flexibility, it created challenges in building team cohesion. Spontaneous interactions are largely lost. Companies now invest in virtual team-building and digital tools. A hybrid model strikes the best balance.',
+    sampleAnswer: 'Remote work has fundamentally shifted how teams collaborate. While it granted employees greater flexibility, it created challenges in building team cohesion. Spontaneous interactions are largely lost. A hybrid model strikes the best balance.',
     keywords: ['remote work', 'collaboration', 'hybrid', 'flexibility'],
     hints: ['장단점 모두', '개인 의견으로 마무리'],
     expectedDuration: 75,
   },
   {
     id: 'work-04', topic: 'work', level: 'IH', difficulty: 5, type: 'advanced',
+    subTopics: ['career'],
     question: 'How is artificial intelligence reshaping employment landscapes?',
     questionKo: '인공지능이 고용 환경을 어떻게 재편하고 있나요?',
-    sampleAnswer: 'AI is disrupting labor markets, automating not just routine tasks but increasingly complex cognitive work. While new jobs are emerging—AI trainers, data ethicists—the transition creates significant displacement. Companies have a responsibility to provide robust retraining programs and transitional support.',
-    keywords: ['AI', 'automation', 'displacement', 'retraining', 'responsibility'],
+    sampleAnswer: 'AI is disrupting labor markets, automating not just routine tasks but increasingly complex cognitive work. While new jobs are emerging—AI trainers, data ethicists—the transition creates significant displacement. Companies have a responsibility to provide robust retraining programs.',
+    keywords: ['AI', 'automation', 'displacement', 'retraining'],
     hints: ['다양한 관점 분석', '해결책 제시'],
+    expectedDuration: 90,
+  },
+  {
+    id: 'work-05', topic: 'work', level: 'IM2', difficulty: 2, type: 'describe',
+    subTopics: ['meeting'],
+    question: 'Describe a typical meeting at your workplace.',
+    questionKo: '직장에서의 전형적인 회의를 설명해보세요.',
+    sampleAnswer: 'We have a daily stand-up meeting every morning at 9 o\'clock. Each team member shares what they did yesterday, what they plan to do today, and any blockers. It usually lasts about 15 minutes. We also have a longer weekly meeting on Mondays to review goals and progress.',
+    keywords: ['meeting', 'stand-up', 'agenda', 'team'],
+    hints: ['회의 유형, 빈도, 내용'],
+    expectedDuration: 60,
+  },
+  {
+    id: 'work-06', topic: 'work', level: 'IM1', difficulty: 2, type: 'experience',
+    subTopics: ['team'],
+    question: 'Tell me about a time you worked well with a colleague.',
+    questionKo: '동료와 잘 협력했던 경험을 이야기해보세요.',
+    sampleAnswer: 'Last year I worked on a design project with a colleague from another department. We had different working styles at first, but we communicated openly about our preferences. I handled the data analysis and she took care of the visual presentation. The project turned out better than either of us could have done alone.',
+    keywords: ['colleague', 'teamwork', 'communication', 'collaboration'],
+    hints: ['구체적 상황, 역할 분담, 결과'],
+    expectedDuration: 60,
+  },
+  {
+    id: 'work-07', topic: 'work', level: 'IH', difficulty: 4, type: 'advanced',
+    subTopics: ['stress'],
+    question: 'How do you manage stress and pressure in the workplace?',
+    questionKo: '직장에서의 스트레스와 압박을 어떻게 관리하나요?',
+    sampleAnswer: 'I manage workplace stress through a combination of strategies. First, I prioritize tasks using a simple matrix—urgent vs important—to avoid feeling overwhelmed. I also make sure to take proper lunch breaks away from my desk. Regular exercise after work helps me mentally disconnect. When stress becomes significant, I communicate with my manager to adjust workload.',
+    keywords: ['stress management', 'prioritization', 'exercise', 'balance'],
+    hints: ['구체적인 방법 2-3가지', '실제 경험 언급'],
     expectedDuration: 90,
   },
 
   // === HOBBIES / 취미 ===
   {
     id: 'hobbies-01', topic: 'hobbies', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['reading', 'game', 'movie', 'music'],
     question: 'What is your favorite hobby and why do you enjoy it?',
     questionKo: '가장 좋아하는 취미와 이유를 말해보세요.',
     sampleAnswer: 'My favorite hobby is reading books. I enjoy it because I can learn new things and it helps me relax. I usually read for about one hour before bed. I especially like fantasy novels.',
@@ -136,26 +230,49 @@ export const questions: Question[] = [
   },
   {
     id: 'hobbies-02', topic: 'hobbies', level: 'IM2', difficulty: 2, type: 'experience',
+    subTopics: ['art', 'sports'],
     question: 'How did you get into your current hobby and how has it changed your life?',
     questionKo: '취미를 어떻게 시작하게 됐고 삶이 어떻게 변했나요?',
-    sampleAnswer: 'I got into photography about three years ago when a friend lent me their camera for a trip to Japan. I was amazed by how differently the world looked through a lens. It has truly changed how I observe the world—I now notice light and shadows everywhere I go.',
+    sampleAnswer: 'I got into photography about three years ago when a friend lent me their camera for a trip to Japan. I was amazed by how differently the world looked through a lens. It has truly changed how I observe the world.',
     keywords: ['photography', 'started', 'changed', 'observe'],
     hints: ['시작 계기→과정→현재 영향'],
     expectedDuration: 75,
   },
   {
     id: 'hobbies-03', topic: 'hobbies', level: 'IH', difficulty: 4, type: 'advanced',
+    subTopics: ['sports', 'music'],
     question: 'Do you think hobbies are important for mental health? Why or why not?',
     questionKo: '취미가 정신 건강에 중요하다고 생각하나요?',
     sampleAnswer: 'Absolutely. Hobbies provide a crucial psychological refuge in our performance-driven society. Research shows engaging in meaningful leisure activities reduces cortisol levels and enhances mood. For me, playing piano serves as a form of active meditation.',
     keywords: ['mental health', 'wellbeing', 'cortisol', 'meditation'],
-    hints: ['개인 경험 + 일반적 근거', '연구 언급으로 신뢰도'],
+    hints: ['개인 경험 + 일반적 근거'],
     expectedDuration: 90,
+  },
+  {
+    id: 'hobbies-04', topic: 'hobbies', level: 'IM1', difficulty: 2, type: 'describe',
+    subTopics: ['sports'],
+    question: 'What sports or physical activities do you enjoy? Describe your experience.',
+    questionKo: '즐기는 스포츠나 신체 활동이 있나요?',
+    sampleAnswer: 'I enjoy running and swimming. I run about three times a week, usually in the morning before work. I started running two years ago to improve my health and now I participate in local 5K races. Swimming I do on weekends—it is great for relaxing my muscles after running.',
+    keywords: ['sports', 'running', 'swimming', 'fitness'],
+    hints: ['어떤 스포츠, 얼마나 자주, 왜'],
+    expectedDuration: 60,
+  },
+  {
+    id: 'hobbies-05', topic: 'hobbies', level: 'IM2', difficulty: 3, type: 'describe',
+    subTopics: ['movie'],
+    question: 'What kind of movies or TV shows do you enjoy watching?',
+    questionKo: '어떤 종류의 영화나 TV 프로그램을 즐겨 보나요?',
+    sampleAnswer: 'I mostly enjoy thriller movies and documentary series. I like thrillers because they keep me on edge and I enjoy trying to predict the plot. Recently I have been watching a lot of nature documentaries which are both relaxing and educational. I usually watch after dinner as a way to unwind.',
+    keywords: ['movies', 'thriller', 'documentary', 'entertainment'],
+    hints: ['장르, 이유, 최근 본 것'],
+    expectedDuration: 75,
   },
 
   // === TECHNOLOGY / 기술 ===
   {
     id: 'tech-01', topic: 'technology', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['smartphone', 'sns', 'youtube'],
     question: 'What technology do you use most in your daily life?',
     questionKo: '일상에서 가장 많이 사용하는 기술은 무엇인가요?',
     sampleAnswer: 'I use my smartphone the most every day. I use it to call and text friends and family. I also check news and watch videos on it. I cannot imagine life without my smartphone.',
@@ -165,6 +282,7 @@ export const questions: Question[] = [
   },
   {
     id: 'tech-02', topic: 'technology', level: 'IM2', difficulty: 3, type: 'compare',
+    subTopics: ['sns', 'smartphone'],
     question: 'How has technology changed the way people communicate?',
     questionKo: '기술이 사람들의 소통 방식을 어떻게 변화시켰나요?',
     sampleAnswer: 'Technology dramatically transformed human communication. We can now instantly reach anyone worldwide through messaging apps and video calls. This made long-distance relationships much easier. However, digital communication lacks the emotional richness of face-to-face interaction.',
@@ -174,17 +292,29 @@ export const questions: Question[] = [
   },
   {
     id: 'tech-03', topic: 'technology', level: 'IH', difficulty: 5, type: 'advanced',
+    subTopics: ['ai', 'future'],
     question: 'What are the potential risks of society becoming overly dependent on AI?',
     questionKo: '사회가 AI에 지나치게 의존하면 어떤 위험이 있을까요?',
-    sampleAnswer: 'Over-reliance on AI carries profound risks. First, it creates systemic fragility—a single failure can cascade into widespread disruption. Second, it risks eroding human skills. Third, algorithmic bias can amplify inequalities. Addressing this requires diversification of AI infrastructure and robust digital education.',
+    sampleAnswer: 'Over-reliance on AI carries profound risks. First, it creates systemic fragility—a single failure can cascade into widespread disruption. Second, it risks eroding human skills. Third, algorithmic bias can amplify inequalities.',
     keywords: ['AI dependency', 'risks', 'bias', 'human skills'],
     hints: ['위험 요소를 카테고리별로', '해결 방안도 언급'],
     expectedDuration: 90,
+  },
+  {
+    id: 'tech-04', topic: 'technology', level: 'IM3', difficulty: 3, type: 'experience',
+    subTopics: ['youtube', 'sns'],
+    question: 'How do you use YouTube or social media in your daily life?',
+    questionKo: 'YouTube나 SNS를 일상에서 어떻게 활용하나요?',
+    sampleAnswer: 'I use YouTube primarily for learning. I follow channels about programming, cooking, and fitness. I spend about an hour a day watching educational content during my commute. For Instagram I mostly browse in the evenings and post about once a week. I try to be mindful of my screen time and set daily limits.',
+    keywords: ['YouTube', 'social media', 'learning', 'screen time'],
+    hints: ['어떤 용도로, 얼마나 자주, 좋은 점'],
+    expectedDuration: 75,
   },
 
   // === HEALTH / 건강 ===
   {
     id: 'health-01', topic: 'health', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['exercise', 'diet', 'sleep'],
     question: 'How do you stay healthy?',
     questionKo: '건강을 유지하기 위해 어떤 것을 하나요?',
     sampleAnswer: 'I try to stay healthy in different ways. I exercise three times a week—usually jogging. I eat healthy foods like vegetables and fruits, and drink a lot of water. I also sleep at least 7 hours every night.',
@@ -194,6 +324,7 @@ export const questions: Question[] = [
   },
   {
     id: 'health-02', topic: 'health', level: 'IM3', difficulty: 3, type: 'experience',
+    subTopics: ['hospital', 'stress', 'mental'],
     question: 'How has the COVID-19 pandemic affected people\'s health habits?',
     questionKo: '코로나가 사람들의 건강 습관에 어떤 영향을 미쳤나요?',
     sampleAnswer: 'The pandemic has profoundly changed health awareness. People became more conscious of hygiene. There was a surge in immunity-boosting habits—vitamins, exercise, better sleep. Telemedicine became mainstream. However, lockdowns led to increased sedentary behavior and mental health challenges.',
@@ -203,9 +334,10 @@ export const questions: Question[] = [
   },
   {
     id: 'health-03', topic: 'health', level: 'IH', difficulty: 5, type: 'advanced',
-    question: 'Should mental health be given the same priority as physical health? What changes are needed?',
+    subTopics: ['mental', 'hospital'],
+    question: 'Should mental health be given the same priority as physical health?',
     questionKo: '정신 건강은 신체 건강과 동등한 우선순위를 가져야 할까요?',
-    sampleAnswer: 'Absolutely. The separation between mental and physical health is outdated—chronic stress causes physical illness and chronic pain causes depression. Yet mental healthcare receives far less funding. Achieving parity requires integrating mental health into primary care and reducing the stigma that treats mental illness as a moral failing.',
+    sampleAnswer: 'Absolutely. The separation between mental and physical health is outdated—chronic stress causes physical illness and chronic pain causes depression. Yet mental healthcare receives far less funding. Achieving parity requires integrating mental health into primary care.',
     keywords: ['mental health', 'parity', 'stigma', 'healthcare'],
     hints: ['현재 불평등의 이유', '변화를 위한 구체적 제안'],
     expectedDuration: 90,
@@ -214,19 +346,21 @@ export const questions: Question[] = [
   // === CULTURE / 문화 ===
   {
     id: 'culture-01', topic: 'culture', level: 'IM2', difficulty: 2, type: 'compare',
+    subTopics: ['language', 'food', 'compare'],
     question: 'How is Korean culture different from other cultures you know?',
     questionKo: '한국 문화는 다른 문화와 어떻게 다른가요?',
-    sampleAnswer: 'Korean culture has distinctive characteristics. One notable aspect is the strong emphasis on respect for elders, reflected in honorifics. The concept of "nunchi"—reading the room—is deeply ingrained. Korean culture also tends to be more collectivist compared to more individualistic Western cultures.',
+    sampleAnswer: 'Korean culture has distinctive characteristics. One notable aspect is the strong emphasis on respect for elders, reflected in honorifics. The concept of "nunchi"—reading the room—is deeply ingrained. Korean culture also tends to be more collectivist compared to individualistic Western cultures.',
     keywords: ['Korean culture', 'respect', 'nunchi', 'collectivist'],
     hints: ['문화적 특징 2-3가지 깊이 있게'],
     expectedDuration: 75,
   },
   {
     id: 'culture-02', topic: 'culture', level: 'AL', difficulty: 6, type: 'advanced',
+    subTopics: ['kpop', 'compare'],
     question: 'To what extent is the Korean Wave a form of cultural soft power?',
     questionKo: '한류는 어느 정도 문화적 소프트 파워인가요?',
     sampleAnswer: 'Hallyu has evolved from regional entertainment into a sophisticated instrument of cultural diplomacy. BTS, Parasite, and Squid Game repositioned Korea as a cultural innovator. However, sustainable soft power requires that the lived reality of Korean society aligns with the aspirational image projected globally.',
-    keywords: ['Hallyu', 'soft power', 'diplomacy', 'BTS', 'sustainability'],
+    keywords: ['Hallyu', 'soft power', 'diplomacy', 'BTS'],
     hints: ['Joseph Nye의 soft power 개념', '비판적 시각 포함'],
     expectedDuration: 90,
   },
@@ -234,6 +368,7 @@ export const questions: Question[] = [
   // === EDUCATION / 교육 ===
   {
     id: 'edu-01', topic: 'education', level: 'IL', difficulty: 1, type: 'describe',
+    subTopics: ['school'],
     question: 'What was your favorite subject in school and why?',
     questionKo: '학교에서 좋아했던 과목은 무엇이고 왜인가요?',
     sampleAnswer: 'My favorite subject was science. I liked it because we did many interesting experiments. I enjoyed learning how things work in nature. I still remember making a volcano model in class.',
@@ -243,9 +378,10 @@ export const questions: Question[] = [
   },
   {
     id: 'edu-02', topic: 'education', level: 'IM3', difficulty: 3, type: 'advanced',
+    subTopics: ['system', 'school', 'career'],
     question: 'Does the current education system adequately prepare students for the real world?',
     questionKo: '현 교육 시스템이 학생들을 실제 세계에 잘 준비시키고 있나요?',
-    sampleAnswer: 'The education system has strengths but significant gaps. While it builds foundational knowledge, it often fails to teach critical thinking, financial literacy, and emotional intelligence. Students graduate knowing calculus but not how to file taxes or manage stress. A more balanced approach incorporating life skills would better serve students.',
+    sampleAnswer: 'The education system has strengths but significant gaps. While it builds foundational knowledge, it often fails to teach critical thinking, financial literacy, and emotional intelligence. Students graduate knowing calculus but not how to file taxes or manage stress.',
     keywords: ['education', 'critical thinking', 'life skills', 'reform'],
     hints: ['강점과 약점 명확히 구분'],
     expectedDuration: 75,
@@ -254,18 +390,20 @@ export const questions: Question[] = [
   // === SOCIAL / 사회 ===
   {
     id: 'social-01', topic: 'social', level: 'IM2', difficulty: 2, type: 'experience',
-    question: 'How important is it to maintain friendships as adults? What challenges make it difficult?',
+    subTopics: ['friend', 'community'],
+    question: 'How important is it to maintain friendships as adults?',
     questionKo: '성인의 우정 유지는 얼마나 중요하고 왜 어려운가요?',
-    sampleAnswer: 'Maintaining friendships as an adult is incredibly important yet progressively harder. Unlike school, adult life offers fewer organic opportunities to connect. Busy careers and family responsibilities create barriers. I\'ve found maintaining friendships requires intentional effort—scheduling regular calls rather than waiting for spontaneous encounters.',
+    sampleAnswer: 'Maintaining friendships as an adult is incredibly important yet progressively harder. Unlike school, adult life offers fewer organic opportunities to connect. I\'ve found maintaining friendships requires intentional effort—scheduling regular calls rather than waiting for spontaneous encounters.',
     keywords: ['friendship', 'adult', 'intentional', 'barriers'],
     hints: ['중요성과 어려움 구체적 예로'],
     expectedDuration: 75,
   },
   {
     id: 'social-02', topic: 'social', level: 'IH', difficulty: 4, type: 'advanced',
-    question: 'How is social media changing the nature of social relationships and community?',
+    subTopics: ['sns', 'community', 'friend'],
+    question: 'How is social media changing the nature of social relationships?',
     questionKo: '소셜 미디어는 사회적 관계와 공동체를 어떻게 바꾸고 있나요?',
-    sampleAnswer: 'Social media has redefined what we mean by community. It enables people to connect around niche interests transcending geography. However, algorithms create filter bubbles reinforcing existing beliefs and deepening polarization. Ironically, highly "connected" people may feel lonelier due to curated, performative relationships.',
+    sampleAnswer: 'Social media has redefined what we mean by community. It enables people to connect around niche interests transcending geography. However, algorithms create filter bubbles reinforcing existing beliefs and deepening polarization.',
     keywords: ['social media', 'filter bubble', 'polarization', 'loneliness'],
     hints: ['알고리즘의 역할 언급'],
     expectedDuration: 90,
@@ -274,43 +412,38 @@ export const questions: Question[] = [
   // === ENVIRONMENT / 환경 ===
   {
     id: 'env-01', topic: 'environment', level: 'IM1', difficulty: 2, type: 'describe',
+    subTopics: ['recycle', 'transport', 'diet'],
     question: 'What do you do in your personal life to help protect the environment?',
     questionKo: '환경 보호를 위해 개인적으로 어떤 일을 하나요?',
-    sampleAnswer: 'I try to live more sustainably. I use public transportation instead of driving, bring reusable bags, and recycle carefully. I\'ve also reduced meat consumption, eating vegetarian a few days a week. I think individual actions matter, though systemic change from governments is equally important.',
+    sampleAnswer: 'I try to live more sustainably. I use public transportation instead of driving, bring reusable bags, and recycle carefully. I\'ve also reduced meat consumption, eating vegetarian a few days a week.',
     keywords: ['recycle', 'sustainable', 'public transport', 'vegetarian'],
     hints: ['구체적인 행동 목록으로'],
     expectedDuration: 60,
   },
   {
     id: 'env-02', topic: 'environment', level: 'IH', difficulty: 4, type: 'advanced',
+    subTopics: ['policy', 'energy'],
     question: 'Are economic development and environmental protection fundamentally at odds?',
     questionKo: '경제 발전과 환경 보호는 근본적으로 상충하나요?',
-    sampleAnswer: 'I disagree. The narrative that we must choose between growth and environment is outdated. The green economy—renewable energy, circular manufacturing—is itself a driver of innovation. Countries like Denmark show aggressive environmental policies can coexist with strong economic performance.',
+    sampleAnswer: 'I disagree. The green economy—renewable energy, circular manufacturing—is itself a driver of innovation. Countries like Denmark show aggressive environmental policies can coexist with strong economic performance.',
     keywords: ['green economy', 'Denmark', 'renewable', 'sustainable growth'],
     hints: ['명확한 입장, 충분한 근거', '국가 사례 인용'],
     expectedDuration: 90,
   },
 ];
 
-export const getQuestionsByLevel = (level: string) =>
-  questions.filter(q => q.level === level);
-
-export const getQuestionsByLevelAndDifficulty = (level: string, difficulty: number) =>
-  questions.filter(q => q.level === level && q.difficulty === difficulty);
-
-export const getQuestionsByTopic = (topic: string) =>
-  questions.filter(q => q.topic === topic);
-
 export const getFilteredQuestions = (opts: {
   level?: string;
   difficulty?: number;
   topic?: string;
+  subTopic?: string;
   type?: string;
 }) =>
   questions.filter(q => {
     if (opts.level && q.level !== opts.level) return false;
     if (opts.difficulty && q.difficulty !== opts.difficulty) return false;
     if (opts.topic && q.topic !== opts.topic) return false;
+    if (opts.subTopic && !q.subTopics?.includes(opts.subTopic)) return false;
     if (opts.type && q.type !== opts.type) return false;
     return true;
   });
